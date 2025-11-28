@@ -10,9 +10,13 @@ public class Course {
 
     public Course() {}
 
-    public Course(String id, String name, String desc) {
+    public Course(String id, String name) {
         this.id = id;
         this.name = name;
+    }
+
+    public Course(String id, String name, String desc) {
+        this(id, name);
         this.description = desc;
     }
 
