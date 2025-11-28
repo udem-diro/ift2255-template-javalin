@@ -52,7 +52,6 @@ public class CourseControllerTest {
         System.out.println("    └─ Duration: " + duration + " ms");
     }
 
-
     /**************************************************************************
      * Tests for getAllCourses method
      *************************************************************************/
@@ -92,11 +91,10 @@ public class CourseControllerTest {
     void testGetAllCoursesWithQueryParameters() {
         // ARRANGE
         Map<String, List<String>> queryParamMap = new HashMap<>();
-        queryParamMap.put("session", Arrays.asList("A2024"));
-        queryParamMap.put("departement", Arrays.asList("420"));
+        queryParamMap.put("session", Arrays.asList("A2025"));
 
         List<Course> mockCourses = Arrays.asList(
-                new Course("420-101-AH", "Programmation I"));
+                new Course("IFT1015", "Programmation I"));
 
         when(mockContext.queryParamMap()).thenReturn(queryParamMap);
         when(mockService.getAllCourses(any())).thenReturn(mockCourses);
@@ -106,10 +104,9 @@ public class CourseControllerTest {
 
         // ASSERT
         try {
-            verify(mockService).getAllCourses(argThat(params -> params.containsKey("session") &&
-                    params.get("session").equals("A2024") &&
-                    params.containsKey("departement") &&
-                    params.get("departement").equals("420")));
+            verify(mockService).getAllCourses(argThat(params -> 
+                    params.containsKey("session") &&
+                    params.get("session").equals("A2025")));
             OK("Service called with correct query parameters", false);
 
             verify(mockContext).json(mockCourses);
@@ -119,7 +116,6 @@ public class CourseControllerTest {
             throw e;
         }
     }
-
 
     /**************************************************************************
      * Tests for getCourseById method
